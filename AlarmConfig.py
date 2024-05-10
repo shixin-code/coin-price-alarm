@@ -2,18 +2,18 @@
 
 alarmConfigList = [
     {
-        "type": "btc",
+        "symbol": "btc",
         "lowPrice": 10000,
         "highPrice": 20000,
         "isActivated": True,
-        "notifyList": [
-            {
-                "email": "317200565@qq.com"
-            }
-        ]
+        "recievers": {
+            "emails": [
+                "317200565@qq.com"
+            ]
+        }
     },
     {
-        "type": "eth",
+        "symbol": "eth",
         "lowPrice": 10000,
         "highPrice": 20000,
         "isActivated": True
