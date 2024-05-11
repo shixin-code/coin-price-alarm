@@ -5,18 +5,24 @@ import ccxt
 import AlarmConfig
 import log
 import NotifySender
+import pricealarmv2
 
 exchange = ccxt.okx()
 
 btc_ticker = exchange.fetch_ticker(symbol='BTC/USDT')
 eth_ticker = exchange.fetch_ticker(symbol="ETH/USDT")
-log.i(f"btc ticker={btc_ticker}")
-log.i(f"eth ticker={eth_ticker}")
+## log.i(f"btc ticker={btc_ticker}")
+## log.i(f"eth ticker={eth_ticker}")
 latest_prices = {
-    "BTC": btc_ticker.get('last', None), 
-    "ETH": eth_ticker.get('last', None)
+    "btc": btc_ticker.get('last', None), 
+    "eth": eth_ticker.get('last', None)
 }
+log.i(f'latest prices: {latest_prices}')
 
+price_alarm = pricealarmv2.PriceAlarm()
+price_alarm.check(latest_prices)
+
+'''
 config_list = AlarmConfig.load_config()
 
 if len(config_list) > 0:
@@ -46,6 +52,6 @@ if len(config_list) > 0:
         config['alarmTime'] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()) 
 
     AlarmConfig.save_config(config_list)    
-
+'''
 
         

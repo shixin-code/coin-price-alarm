@@ -16,3 +16,5 @@ def save_config(config_list):
     print('save ', config_list)
     with open(config_file_path, 'w') as f:
         f.write(json.dumps(config_list, ensure_ascii=False, indent=4))
+
+

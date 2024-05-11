@@ -9,9 +9,9 @@ smtp_obj = smtplib.SMTP(SmtpConfig.Host, SmtpConfig.Port)
 smtp_obj.starttls()
 smtp_obj.login(SmtpConfig.User, SmtpConfig.Passport)
 
-def send_notify(subject, content, receivers):
-    email_list = receivers.get("emails")
-    if len(email_list) > 0:
+def send_notify(subject, content, recievers):
+    email_list = recievers.get("emails")
+    if email_list and len(email_list) > 0:
         send_email_list(subject, content=content, email_list=email_list)
 
 def send_email_list(subject, content, email_list):
