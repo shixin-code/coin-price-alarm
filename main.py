@@ -7,7 +7,7 @@ import log
 import NotifySender
 import pricealarmv2
 
-exchange = ccxt.okx()
+exchange = ccxt.binance()
 
 btc_ticker = exchange.fetch_ticker(symbol='BTC/USDT')
 eth_ticker = exchange.fetch_ticker(symbol="ETH/USDT")
