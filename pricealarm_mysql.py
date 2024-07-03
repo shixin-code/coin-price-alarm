@@ -31,12 +31,12 @@ class PriceAlarm(pricealarm.PriceAlarm):
     def _load_config(self):
         self.cursor.execute("SELECT * FROM coin_price_alarm WHERE enable=1 AND (alarmed_count IS NULL OR alarm_count > alarmed_count) ORDER BY user_id")
         config_list= self.cursor.fetchall()
-        log.i("coin price alarm config list: %s" % config_list)
+        # log.i("coin price alarm config list: %s" % config_list)
 
         return config_list 
 
     def _save_config(self, config_list):
-        log.d('save config: %s' % config_list)
+        # log.d('save config: %s' % config_list)
         update_sql = 'UPDATE coin_price_alarm SET alarmed_count=%s, alarm_time=%s WHERE id=%s'
         cursor = self.db.cursor()
         cursor.executemany(update_sql, [(config['alarmed_count'], config['alarm_time'].strftime('%Y-%m-%d %H:%M:%S'), config['id']) for config in config_list])
@@ -57,7 +57,7 @@ class PriceAlarm(pricealarm.PriceAlarm):
         alarm_config_list = []
         alarm_message_list = []
         for config in config_list:
-            log.d('check price config: %s' % config)
+            # log.d('check price config: %s' % config)
             symbol = config.get('symbol')
             direction = config.get('direction')
             price = config.get('price')
