@@ -68,13 +68,16 @@ class PriceAlarm(pricealarm.PriceAlarm):
                 msg = f'{symbol.upper()} 最新价格为 {latest_price}，已达到你设置的低价 {price}'
             else:
                 continue
+            alarm_message_list.append(msg)
             alarmed_count = config.get('alarmed_count')
             config['alarmed_count'] = 1 if alarmed_count == None else (alarmed_count + 1)
             config['alarm_time'] = datetime.now()
             alarm_config_list.append(config)
 
         if len(alarm_message_list) > 0:
+            subject = f'数字货币价格告警'
             content = '\n'.join(alarm_message_list)
-            NotifySender.send_notify(subject, content, [email])
+            NotifySender.send_email_list(subject, content, [email])
+            # log.i('触发价格告警 %s: %s' % (email, content))
 
         return alarm_config_list

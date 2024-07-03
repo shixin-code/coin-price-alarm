@@ -21,4 +21,4 @@ def send_email_list(subject, content, email_list):
         msg['From'] = SmtpConfig.User
         msg['To'] = email
         smtp_obj.send_message(msg)
-        log.i(f"send content to email {email}: {content}")
+        log.i(f"发送价格告警({email}): {content}")
