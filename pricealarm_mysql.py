@@ -9,7 +9,7 @@ import pymysql
 
 class PriceAlarm(pricealarm.PriceAlarm):
     def __init__(self, host, port, user, password, db):
-        self.db = pymysql.connect(host=host, port=port, user=user, password=password, database=db)
+        self.db = pymysql.connect(host=host, port=int(port), user=user, password=password, database=db)
         self.cursor = self.db.cursor(pymysql.cursors.DictCursor)
 
     def check(self, symbol_latest_price_dict):
