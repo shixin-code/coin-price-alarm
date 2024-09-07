@@ -1,17 +1,15 @@
 # -*- coding: utf-8 -*-
-import os.path
-import json
 import pricealarm
 import log
 import NotifySender
-import pymysql
 from operator import itemgetter
 from itertools import groupby
 from datetime import datetime
+import pymysql
 
 class PriceAlarm(pricealarm.PriceAlarm):
-    def __init__(self):
-        self.db = pymysql.connect(host='localhost', port=3307, user='handy_write', password='LOv39J8BHoBUs2b', database='handy-service')
+    def __init__(self, host, port, user, password, db):
+        self.db = pymysql.connect(host=host, port=port, user=user, password=password, database=db)
         self.cursor = self.db.cursor(pymysql.cursors.DictCursor)
 
     def check(self, symbol_latest_price_dict):
