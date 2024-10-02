@@ -22,3 +22,7 @@ def send_email_list(subject, content, email_list):
         msg['To'] = email
         smtp_obj.send_message(msg)
         log.i(f"发送价格告警({email}): {content}")
+
+## 测试邮箱 smtp 服务是否正常
+if __name__ == '__main__':
+    send_email_list('测试标题', '测试内容', ['317200565@qq.com'])
