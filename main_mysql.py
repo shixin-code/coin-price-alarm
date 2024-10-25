@@ -15,7 +15,11 @@ parser.add_argument('--mysql_password', help='mysql passowrd')
 parser.add_argument('--mysql_db', help='mysql database', default='handy_service')
 args = parser.parse_args()
 
-exchange = ccxt.binance()
+exchange = ccxt.binance({
+    "options": {
+        "defaultType": "swap",  # 指定合约市场 (也可以用 'swap' 对应永续合约)
+    }
+})
 
 btc_ticker = exchange.fetch_ticker(symbol='BTC/USDT')
 eth_ticker = exchange.fetch_ticker(symbol="ETH/USDT")
